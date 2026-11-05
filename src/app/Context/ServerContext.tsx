@@ -342,6 +342,7 @@ export function ServerProvider({ children }: { children: ReactNode }) {
           [`serverMembers/${invite.serverId}/${uid}`]: {
             role: "member",
             joinedAt: Date.now(),
+            viaInviteCode: cleanCode,
           },
           [`userServers/${uid}/${invite.serverId}`]: true,
         });

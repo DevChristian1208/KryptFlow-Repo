@@ -171,6 +171,7 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
           joinUpdates[`serverMembers/${serverId}/${user.id}`] = {
             role: "member",
             joinedAt: Date.now(),
+            viaChannelInvite: invite.channelId,
           };
           joinUpdates[`userServers/${user.id}/${serverId}`] = true;
         }
