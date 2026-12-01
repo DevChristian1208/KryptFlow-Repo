@@ -426,6 +426,9 @@ export function DirectProvider({ children }: { children: ReactNode }) {
       threadsRef.current = null;
       unsub();
     };
+    // user?.id statt user bewusst: nur die uid (nicht z. B. Avatar-Änderungen)
+    // soll die Listener neu aufsetzen.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.id, dmDisabled]);
 
   useEffect(() => {
@@ -449,6 +452,7 @@ export function DirectProvider({ children }: { children: ReactNode }) {
     });
 
     return () => off(r, "value", unsub);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.id, dmDisabled]);
 
   useEffect(() => {
@@ -462,6 +466,7 @@ export function DirectProvider({ children }: { children: ReactNode }) {
     });
 
     return () => off(r, "value", unsub);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.id, dmDisabled]);
 
   const isBlocked = useCallback(
@@ -529,6 +534,7 @@ export function DirectProvider({ children }: { children: ReactNode }) {
       Object.values(unreadListeners.current).forEach((fn) => fn?.());
       unreadListeners.current = {};
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dmThreads, user?.id, dmDisabled]);
 
   useEffect(() => {

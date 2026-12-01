@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
+import Link from "next/link";
 import { useUser } from "@/app/Context/UserContext";
 import { useServer } from "@/app/Context/ServerContext";
 
@@ -66,6 +67,15 @@ export default function InvitePage() {
             </p>
           </>
         )}
+
+        <div className="mt-6 flex justify-center gap-6 text-sm text-[var(--foreground-secondary)]">
+          <Link href="/ImpressumundDatenschutz/LegalNotice" className="hover:underline">
+            Impressum
+          </Link>
+          <Link href="/ImpressumundDatenschutz/PrivacyPolicy" className="hover:underline">
+            Datenschutz
+          </Link>
+        </div>
       </div>
     </div>
   );

@@ -32,7 +32,7 @@ export default function PrivacyPolicy() {
               Datenschutzerklärung
             </h1>
             <p className="mt-1 text-sm text-[var(--foreground-secondary)]">
-              Stand: September 2026
+              Stand: November 2026
             </p>
             <p className="mt-3 text-xs text-[var(--foreground-secondary)]">
               Hinweis: Diese Information dient der Transparenz nach Art. 12 ff.
@@ -69,47 +69,53 @@ export default function PrivacyPolicy() {
               </li>
               <li>
                 <a className="hover:underline" href="#firebase">
-                  6. Firebase (Authentication &amp; Realtime Database)
+                  6. Firebase (Authentication, Realtime Database, Storage,
+                  Analytics &amp; App Check)
+                </a>
+              </li>
+              <li>
+                <a className="hover:underline" href="#linkvorschau">
+                  7. Server-seitige Linkvorschau bei geteilten Links
                 </a>
               </li>
               <li>
                 <a className="hover:underline" href="#cookies">
-                  7. Cookies &amp; lokale Speicher
+                  8. Cookies &amp; lokale Speicher
                 </a>
               </li>
               <li>
                 <a className="hover:underline" href="#empfaenger-drittländer">
-                  8. Empfänger &amp; Drittlandübermittlung
+                  9. Empfänger &amp; Drittlandübermittlung
                 </a>
               </li>
               <li>
                 <a className="hover:underline" href="#speicherdauer">
-                  9. Speicherdauer
+                  10. Speicherdauer
                 </a>
               </li>
               <li>
                 <a className="hover:underline" href="#rechte">
-                  10. Deine Rechte
+                  11. Deine Rechte
                 </a>
               </li>
               <li>
                 <a className="hover:underline" href="#widerruf-widerspruch">
-                  11. Widerruf &amp; Widerspruch
+                  12. Widerruf &amp; Widerspruch
                 </a>
               </li>
               <li>
                 <a className="hover:underline" href="#minderjaehrige">
-                  12. Minderjährige
+                  13. Minderjährige
                 </a>
               </li>
               <li>
                 <a className="hover:underline" href="#aenderungen">
-                  13. Änderungen dieser Erklärung
+                  14. Änderungen dieser Erklärung
                 </a>
               </li>
               <li>
                 <a className="hover:underline" href="#kontakt">
-                  14. Kontakt
+                  15. Kontakt
                 </a>
               </li>
             </ul>
@@ -272,17 +278,31 @@ export default function PrivacyPolicy() {
 
             <h2 id="hosting-logs">5. Hosting &amp; Server-Logs</h2>
             <p>
-              Beim Aufruf der Website verarbeitet der Hosting-Provider
-              automatisch Server-Logdaten (z. B. IP-Adresse, Datum/Uhrzeit,
-              User-Agent, aufgerufene URL, Referrer). Diese Daten sind für den
-              technischen Betrieb und die Sicherheit erforderlich und werden
-              regelmäßig kurzfristig gespeichert.
+              Diese Anwendung wird über <strong>Vercel</strong> (Vercel Inc.
+              bzw. deren Konzerngesellschaften, USA) gehostet und
+              ausgeliefert. Beim Aufruf der Website verarbeitet Vercel als
+              Hosting-Provider automatisch Server-Logdaten (z. B. IP-Adresse,
+              Datum/Uhrzeit, User-Agent, aufgerufene URL, Referrer). Diese
+              Daten sind für den technischen Betrieb und die Sicherheit
+              erforderlich und werden regelmäßig kurzfristig gespeichert.
+              Nähere Informationen findest du in der Datenschutzerklärung von
+              Vercel.
+              <br />
+              <a
+                className="text-[var(--accent)] hover:underline"
+                href="https://vercel.com/legal/privacy-policy"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                vercel.com/legal/privacy-policy
+              </a>
               <br />
               <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO.
             </p>
 
             <h2 id="firebase">
-              6. Firebase (Authentication, Realtime Database &amp; Storage)
+              6. Firebase (Authentication, Realtime Database, Storage,
+              Analytics &amp; App Check)
             </h2>
             <p>
               Wir nutzen <strong>Firebase</strong> Dienste der Google Ireland
@@ -312,52 +332,122 @@ export default function PrivacyPolicy() {
               </a>
             </p>
             <p>
-              <strong>Rechtsgrundlagen:</strong> Art. 6 Abs. 1 lit. b DSGVO
-              (Nutzung/Registrierung), ggf. Art. 6 Abs. 1 lit. a DSGVO (soweit
-              eine Einwilligung erforderlich ist), sowie Art. 6 Abs. 1 lit. f
+              <strong>Rechtsgrundlagen (Authentication, Realtime Database,
+              Storage):</strong> Art. 6 Abs. 1 lit. b DSGVO
+              (Nutzung/Registrierung), sowie Art. 6 Abs. 1 lit. f
               DSGVO (Betrieb &amp; Sicherheit).
             </p>
+            <h3>Firebase Analytics</h3>
+            <p>
+              Zusätzlich ist <em>Firebase Analytics</em> (ein auf Google
+              Analytics/GA4 basierender Reichweitenmessungsdienst derselben
+              Google-Gesellschaft) in der Anwendung konfiguriert. Dabei können
+              Nutzungsdaten (z. B. aufgerufene Ansichten, Gerätetyp,
+              grob-geografische Region, pseudonyme Client-Kennungen) erhoben
+              und an Google übertragen werden.
+              <br />
+              <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. a DSGVO
+              i. V. m. § 25 Abs. 1 TDDDG (Einwilligung) – <strong>diese
+              Einwilligung wird aktuell technisch noch nicht über ein
+              Cookie-/Consent-Banner eingeholt</strong>. Bis zur Umsetzung
+              eines solchen Banners darf Firebase Analytics in dieser Form
+              nicht aktiv genutzt werden; Details siehe Abschnitt &bdquo;Cookies
+              &amp; lokale Speicher&ldquo; und die Hinweise am Ende dieses
+              Dokuments.
+            </p>
+            <h3>Firebase App Check</h3>
+            <p>
+              Zum Schutz vor Missbrauch (z. B. automatisierte Zugriffe,
+              Bot-Angriffe) kann <em>Firebase App Check</em> mit dem Anbieter{" "}
+              <em>reCAPTCHA v3</em> der Google Ireland Limited eingesetzt
+              werden. Ist diese Funktion aktiv, lädt dein Browser ein Skript
+              von Google, das Signale zur Unterscheidung von Mensch und Bot
+              (z. B. Interaktionsverhalten, technische Gerätemerkmale)
+              verarbeitet; ob diese Funktion in der jeweils aufgerufenen
+              Umgebung aktiv ist, hängt von der Serverkonfiguration ab.
+              <br />
+              <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO
+              (berechtigtes Interesse am Schutz vor Missbrauch).
+            </p>
 
-            <h2 id="cookies">7. Cookies &amp; lokale Speicher</h2>
+            <h2 id="linkvorschau">
+              7. Server-seitige Linkvorschau bei geteilten Links
+            </h2>
+            <p>
+              Wenn du in einer Nachricht einen Link zu einer externen Website
+              postest, ruft <strong>unser eigener Server</strong> (nicht dein
+              Browser) diese URL einmalig auf, um Titel, Beschreibung und ein
+              Vorschaubild für die Linkvorschau abzurufen. Dabei wird nur die
+              URL selbst übermittelt, nicht der übrige Nachrichteninhalt, und
+              die anfragende IP-Adresse ist die unseres Servers, nicht deine
+              eigene. Je nach verlinkter Website können dabei dennoch
+              serverseitige Zugriffsdaten (z. B. in deren Logdateien)
+              entstehen, auf die wir keinen Einfluss haben.
+              <br />
+              <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO
+              (Darstellung geteilter Inhalte auf Wunsch des Nutzers).
+            </p>
+
+            <h2 id="cookies">8. Cookies &amp; lokale Speicher</h2>
             <ul>
               <li>
-                <strong>Notwendige Cookies/Speicher:</strong> Für
-                Login-Sitzungen und Sicherheitsfunktionen werden technisch
-                notwendige Cookies bzw. Web-Storage (z. B. von Firebase Auth)
-                verwendet.
+                <strong>Technisch notwendiger lokaler Speicher:</strong> Für
+                Login-Sitzungen verwendet die Firebase-Auth-SDK selbst
+                lokalen Speicher (IndexedDB/localStorage) zur
+                Sitzungsverwaltung. Zusätzlich speichert die Anwendung selbst
+                lokal auf deinem Gerät: eine zufällige Sitzungs-/Geräte-Kennung
+                zur Verwaltung aktiver Sitzungen/Geräte (siehe Abschnitt 3),
+                deine Theme-Einstellung (hell/dunkel) sowie
+                UI-Layout-Einstellungen (z. B. die Breite der Kanalleiste).
+                Im Rahmen des Registrierungsflusses bzw. beim Öffnen eines
+                Einladungslinks werden außerdem vorübergehend dein
+                eingegebener Anzeigename/E-Mail bzw. der Einladungscode lokal
+                zwischengespeichert, um den nächsten Schritt zu erleichtern.
+                Du kannst all dies im Browser jederzeit löschen.
                 <br />
-                <em>Rechtsgrundlage:</em> § 25 Abs. 2 Nr. 2 TTDSG, Art. 6 Abs. 1
-                lit. f DSGVO.
+                <em>Rechtsgrundlage:</em> § 25 Abs. 2 Nr. 2 TDDDG
+                (Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz), Art. 6
+                Abs. 1 lit. f DSGVO.
               </li>
               <li>
-                <strong>Kein Tracking zu Marketing/Analyse:</strong> Es werden
-                derzeit keine nicht erforderlichen Cookies zu
-                Statistik-/Marketingzwecken gesetzt.
+                <strong>Lokal gespeichertes Schlüsselmaterial (IndexedDB):</strong>{" "}
+                Für die Ende-zu-Ende-Verschlüsselung erzeugt dein Browser ein
+                eigenes Schlüsselpaar, dessen privater Teil ausschließlich
+                lokal in der IndexedDB deines Geräts gespeichert wird und uns
+                als Betreiber nie unverschlüsselt vorliegt.
+                <br />
+                <em>Rechtsgrundlage:</em> Art. 6 Abs. 1 lit. b DSGVO
+                (Bereitstellung der Chat-Funktion).
               </li>
               <li>
-                <strong>Lokaler Speicher (localStorage):</strong> Im Rahmen des
-                Registrierungsflusses können vorübergehend der von dir
-                eingegebene Anzeigename/E-Mail lokal (auf deinem Gerät)
-                gespeichert werden, um den nächsten Schritt zu erleichtern. Du
-                kannst das im Browser jederzeit löschen.
+                <strong>Statistik/Analyse (Firebase Analytics):</strong>{" "}
+                Firebase Analytics ist in der Anwendung konfiguriert (siehe
+                Abschnitt 6) und dafür nicht als technisch notwendig im Sinne
+                von § 25 Abs. 2 TDDDG einzuordnen. Eine Einwilligung hierfür
+                wird aktuell <strong>nicht</strong> über ein Cookie-/
+                Consent-Banner eingeholt. Dies ist ein offener Punkt, den wir
+                beheben, indem wir entweder vor Erhebung eine Einwilligung
+                einholen oder Firebase Analytics deaktivieren.
               </li>
             </ul>
 
             <h2 id="empfaenger-drittländer">
-              8. Empfänger &amp; Drittlandübermittlung
+              9. Empfänger &amp; Drittlandübermittlung
             </h2>
             <p>
               Empfänger deiner Daten sind – im Rahmen der Auftragsverarbeitung –
-              insbesondere die Google Ireland Limited (Firebase) und ggf. deren
+              insbesondere die Google Ireland Limited (Firebase, inkl.
+              Analytics und App Check/reCAPTCHA) sowie Vercel Inc. bzw. deren
+              Konzerngesellschaften (Hosting), jeweils ggf. zzgl. deren
               Unterauftragsverarbeiter. Eine Übermittlung in Drittländer (insb.
               USA) kann stattfinden. Dabei kommen geeignete Garantien (z. B.
               Standardvertragsklauseln, ergänzende Maßnahmen) zum Einsatz.
               Soweit anwendbar, kann auch eine Übermittlung auf Basis eines
               Angemessenheitsbeschlusses erfolgen. Details findest du in den
-              Informationen von Google/Firebase.
+              Informationen von Google/Firebase bzw. von Vercel.
             </p>
 
-            <h2 id="speicherdauer">9. Speicherdauer</h2>
+            <h2 id="speicherdauer">10. Speicherdauer</h2>
             <p>
               Wir verarbeiten personenbezogene Daten nur so lange, wie es für
               die genannten Zwecke erforderlich ist. Kontodaten bleiben
@@ -366,7 +456,7 @@ export default function PrivacyPolicy() {
               Protokolldaten werden in der Regel kurzfristig gelöscht.
             </p>
 
-            <h2 id="rechte">10. Deine Rechte</h2>
+            <h2 id="rechte">11. Deine Rechte</h2>
             <ul>
               <li>Auskunft (Art. 15 DSGVO)</li>
               <li>Berichtigung (Art. 16 DSGVO)</li>
@@ -385,7 +475,7 @@ export default function PrivacyPolicy() {
               dauerhaft entfernt.
             </p>
 
-            <h2 id="widerruf-widerspruch">11. Widerruf &amp; Widerspruch</h2>
+            <h2 id="widerruf-widerspruch">12. Widerruf &amp; Widerspruch</h2>
             <p>
               Erteilte Einwilligungen kannst du jederzeit mit Wirkung für die
               Zukunft widerrufen. Soweit wir Daten auf Grundlage von Art. 6 Abs.
@@ -393,14 +483,14 @@ export default function PrivacyPolicy() {
               deiner besonderen Situation ergeben, Widerspruch einlegen.
             </p>
 
-            <h2 id="minderjaehrige">12. Minderjährige</h2>
+            <h2 id="minderjaehrige">13. Minderjährige</h2>
             <p>
               Dieses Angebot richtet sich nicht an Kinder unter 16 Jahren.
               Sofern du jünger bist, nutze Cryptflow bitte nur mit Zustimmung
               deiner Erziehungsberechtigten.
             </p>
 
-            <h2 id="aenderungen">13. Änderungen dieser Erklärung</h2>
+            <h2 id="aenderungen">14. Änderungen dieser Erklärung</h2>
             <p>
               Wir passen diese Datenschutzerklärung bei Bedarf an, z. B. wenn
               sich Funktionen oder Rechtslagen ändern. Die jeweils aktuelle
@@ -408,7 +498,7 @@ export default function PrivacyPolicy() {
               oben.
             </p>
 
-            <h2 id="kontakt">14. Kontakt</h2>
+            <h2 id="kontakt">15. Kontakt</h2>
             <p>
               Bei Fragen zum Datenschutz oder zur Geltendmachung deiner Rechte:
               <br />

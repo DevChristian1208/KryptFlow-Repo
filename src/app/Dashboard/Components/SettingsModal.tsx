@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
+import Link from "next/link";
 import { ref, update, get } from "firebase/database";
 import {
   reauthenticateWithCredential,
@@ -498,9 +499,19 @@ export default function SettingsModal({
           )}
         </div>
 
-        <p className="text-center text-xs text-[var(--foreground-secondary)] mt-8">
-          Cryptflow v{APP_VERSION}
-        </p>
+        <div className="mt-8 flex flex-col items-center gap-2">
+          <div className="flex justify-center gap-6 text-xs text-[var(--foreground-secondary)]">
+            <Link href="/ImpressumundDatenschutz/LegalNotice" className="hover:underline">
+              Impressum
+            </Link>
+            <Link href="/ImpressumundDatenschutz/PrivacyPolicy" className="hover:underline">
+              Datenschutz
+            </Link>
+          </div>
+          <p className="text-center text-xs text-[var(--foreground-secondary)]">
+            Cryptflow v{APP_VERSION}
+          </p>
+        </div>
       </div>
 
       <DeleteAccountModal isOpen={deleteOpen} onClose={() => setDeleteOpen(false)} />

@@ -299,6 +299,7 @@ function AttachmentImage({ att, mine }: { att: ParsedAttachment; mine: boolean }
   return (
     <a href={url} target="_blank" rel="noreferrer">
       {/* `img` beibehalten: entschlüsselte Object-URLs bzw. externe URLs ohne next/image Domain-Konfig */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={url}
         alt={att.name}

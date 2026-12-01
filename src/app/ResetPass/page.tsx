@@ -137,6 +137,15 @@ export default function ResetPassword() {
             </button>
           </form>
         )}
+
+        <div className="mt-8 flex justify-center gap-6 text-sm text-[var(--foreground-secondary)]">
+          <Link href="/ImpressumundDatenschutz/LegalNotice" className="hover:underline">
+            Impressum
+          </Link>
+          <Link href="/ImpressumundDatenschutz/PrivacyPolicy" className="hover:underline">
+            Datenschutz
+          </Link>
+        </div>
       </div>
     </div>
   );

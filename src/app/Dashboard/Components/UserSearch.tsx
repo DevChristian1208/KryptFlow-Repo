@@ -30,7 +30,9 @@ export default function UserSearch() {
   const popoverRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [mounted, setMounted] = useState(false);
-  const [coords, setCoords] = useState<{ top: number; right: number } | null>(null);
+  const [coords, setCoords] = useState<
+    { top: number; right: number; bottom?: undefined } | { bottom: number; right: number; top?: undefined } | null
+  >(null);
 
   const { user: me } = useUser();
   const { startDMWith, isBlocked, blockUser, friends } = useDirect();
@@ -51,10 +53,18 @@ export default function UserSearch() {
   useEffect(() => {
     if (!open || !buttonRef.current) return;
     const rect = buttonRef.current.getBoundingClientRect();
-    setCoords({
-      top: rect.bottom + 6,
-      right: window.innerWidth - rect.right,
-    });
+    // Grobe Schätzung der Popover-Höhe (Suchfeld + bis zu max-h-56
+    // Ergebnisliste + Innenabstand) — reicht nach unten nicht genug Platz,
+    // stattdessen nach oben öffnen, sonst ragt es bei kleineren
+    // Fensterhöhen unten aus dem sichtbaren Bereich heraus.
+    const ESTIMATED_HEIGHT = 320;
+    const spaceBelow = window.innerHeight - rect.bottom;
+    const openUpward = spaceBelow < ESTIMATED_HEIGHT && rect.top > spaceBelow;
+    setCoords(
+      openUpward
+        ? { bottom: window.innerHeight - rect.top + 6, right: window.innerWidth - rect.right }
+        : { top: rect.bottom + 6, right: window.innerWidth - rect.right }
+    );
   }, [open]);
 
   useEffect(() => {
@@ -167,7 +177,7 @@ export default function UserSearch() {
       <div
         ref={popoverRef}
         className="card-surface fixed z-[100] w-64 p-3"
-        style={{ top: coords.top, right: coords.right }}
+        style={{ top: coords.top, bottom: coords.bottom, right: coords.right }}
       >
         <div className="input-pill mb-2">
             <Search size={14} className="text-[var(--foreground-secondary)]" />
