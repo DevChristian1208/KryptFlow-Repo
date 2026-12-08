@@ -9,7 +9,7 @@ import {
   ReactNode,
 } from "react";
 import { onAuthStateChanged, User as FirebaseUser } from "firebase/auth";
-import { ref, get } from "firebase/database";
+import { ref, get, update } from "firebase/database";
 import { auth, db } from "@/app/lib/firebase";
 import {
   ensureIdentityKeys,
@@ -36,6 +36,29 @@ type UserContextType = {
 };
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
+
+// Ältere Konten haben ihre E-Mail-Adresse noch in den für alle angemeldeten
+// Nutzer lesbaren Knoten newusers/{uid} und usernames/{name} stehen. Bei
+// jedem Login entfernt der Client sie dort (nur die eigenen Einträge).
+async function removeLegacyPublicEmail(
+  uid: string,
+  profile: { newemail?: string; username?: string }
+): Promise<void> {
+  const updates: Record<string, unknown> = {};
+  if (profile.newemail !== undefined) {
+    updates[`newusers/${uid}/newemail`] = null;
+  }
+  if (profile.username) {
+    const unameSnap = await get(ref(db, `usernames/${profile.username}`));
+    const entry = unameSnap.val() as { uid?: string; email?: string } | null;
+    if (entry?.uid === uid && entry.email !== undefined) {
+      updates[`usernames/${profile.username}/email`] = null;
+    }
+  }
+  if (Object.keys(updates).length > 0) {
+    await update(ref(db), updates);
+  }
+}
 
 export function UserProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -91,10 +114,13 @@ export function UserProvider({ children }: { children: ReactNode }) {
           const newUserSnap = await get(ref(db, `newusers/${authUser.uid}`));
           if (newUserSnap.exists()) {
             const u = newUserSnap.val();
+            removeLegacyPublicEmail(authUser.uid, u).catch((e) =>
+              console.error("[UserContext] Alte E-Mail-Einträge konnten nicht entfernt werden:", e)
+            );
             const registeredUser: User = {
               id: authUser.uid,
               name: u.newname || "Unbekannt",
-              email: u.newemail || authUser.email || "",
+              email: authUser.email || "",
               avatar: u.avatar || "/avatar1.png",
               isGuest: !!u.isGuest,
               emailVerified: authUser.isAnonymous || authUser.emailVerified,

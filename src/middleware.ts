@@ -20,6 +20,11 @@ export function middleware(request: NextRequest) {
   // "Application error"-Screen). Nur im Produktions-Build (next build/start,
   // also auch der Vercel-Deploy) greift die strikte Variante ohne eval.
   const isDev = process.env.NODE_ENV !== "production";
+  // Firebase Auth bettet auf manchen (v. a. mobilen) Browsern einen
+  // versteckten iFrame von der authDomain ein (__/auth/iframe) — ohne diese
+  // Freigabe blockiert die CSP ihn und meldet einen Konsolenfehler.
+  const authDomain = process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN;
+  const authFrameSrc = authDomain ? ` https://${authDomain}` : "";
 
   const csp = [
     "default-src 'self'",
@@ -30,7 +35,7 @@ export function middleware(request: NextRequest) {
     "img-src 'self' data: blob: https:",
     "font-src 'self'",
     "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://content-firebaseappcheck.googleapis.com https://www.google-analytics.com https://region1.google-analytics.com",
-    "frame-src https://www.google.com/recaptcha/",
+    `frame-src https://www.google.com/recaptcha/${authFrameSrc}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

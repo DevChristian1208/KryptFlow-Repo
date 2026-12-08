@@ -27,6 +27,10 @@ type Props = {
 const POLL_MARKER = "POLL::";
 
 const MAX_FILE_SIZE_BYTES = 15 * 1024 * 1024;
+// Jede Nachricht braucht serverseitig einen eigenen Rate-Limit-Zeitstempel
+// (mind. 400 ms Abstand, siehe database.rules.json) — mehrere Anhänge
+// deshalb nicht schneller als das hintereinander senden.
+const MIN_SEND_INTERVAL_MS = 450;
 
 function escapeRegex(s: string) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -208,9 +212,13 @@ export default function MessageComposer({
     setSending(true);
     const failed: string[] = [];
     try {
+      let lastSentAt = 0;
       for (const file of Array.from(files)) {
         try {
-          const path = `attachments/${user.id}_${Date.now()}_${file.name}`;
+          // Originaldateiname bewusst NICHT im Storage-Pfad: der ist für alle
+          // angemeldeten Nutzer lesbar, der Name steckt stattdessen
+          // verschlüsselt im Nachrichtentext (siehe Marker unten).
+          const path = `attachments/${user.id}_${Date.now()}_${crypto.randomUUID()}`;
           const storageRef = sRef(storage, path);
           const { ciphertext, ivB64, keyB64, contentType } = await encryptBlob(file);
           await uploadBytes(storageRef, ciphertext);
@@ -225,7 +233,10 @@ export default function MessageComposer({
           const marker = `ATTACH::${kind}::${url}::${encodeURIComponent(
             file.name
           )}::${ivB64}::${keyB64}::${encodeURIComponent(contentType)}`;
+          const wait = lastSentAt + MIN_SEND_INTERVAL_MS - Date.now();
+          if (wait > 0) await new Promise((r) => setTimeout(r, wait));
           await onSend(marker);
+          lastSentAt = Date.now();
         } catch (err) {
           console.error("Upload fehlgeschlagen:", err);
           failed.push(file.name);

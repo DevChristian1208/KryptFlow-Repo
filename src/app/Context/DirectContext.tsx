@@ -21,6 +21,7 @@ import {
   query,
   orderByChild,
   startAt,
+  serverTimestamp,
 } from "firebase/database";
 import { db } from "@/app/lib/firebase";
 import { useUser } from "./UserContext";
@@ -819,7 +820,7 @@ export function DirectProvider({ children }: { children: ReactNode }) {
             createdAt: now,
             ...ratchetMeta,
           },
-          [`rateLimits/${user.id}/lastMessageAt`]: now,
+          [`rateLimits/${user.id}/lastMessageAt`]: serverTimestamp(),
         });
       } catch (e) {
         console.error("[DirectContext] sendDirectMessage fehlgeschlagen:", e);
@@ -898,7 +899,7 @@ export function DirectProvider({ children }: { children: ReactNode }) {
           [`dmThreads/${otherUserId}/${user.id}/otherName`]: user.name,
           [`dmThreads/${otherUserId}/${user.id}/otherAvatar`]: user.avatar || "/avatar1.png",
           [`dmThreads/${otherUserId}/${user.id}/lastMessageAt`]: now,
-          [`rateLimits/${user.id}/lastMessageAt`]: now,
+          [`rateLimits/${user.id}/lastMessageAt`]: serverTimestamp(),
         });
       } catch (e) {
         console.error("[DirectContext] sendDirectSystemMessage fehlgeschlagen:", e);
@@ -1100,7 +1101,7 @@ export function DirectProvider({ children }: { children: ReactNode }) {
             createdAt,
             ...ratchetMeta,
           },
-          [`rateLimits/${user.id}/lastMessageAt`]: createdAt,
+          [`rateLimits/${user.id}/lastMessageAt`]: serverTimestamp(),
         });
       } catch (e) {
         console.error("[DirectContext] sendDirectThreadReply fehlgeschlagen:", e);

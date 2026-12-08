@@ -113,11 +113,7 @@ export default function MembersModal({
     if (!isOpen) return [];
     const q = query.trim().toLowerCase();
     if (!q) return members;
-    return members.filter((m) => {
-      const name = m.name?.toLowerCase() ?? "";
-      const mail = m.email?.toLowerCase() ?? "";
-      return name.includes(q) || mail.includes(q);
-    });
+    return members.filter((m) => (m.name?.toLowerCase() ?? "").includes(q));
   }, [isOpen, members, query]);
 
   useEffect(() => {
@@ -199,11 +195,6 @@ export default function MembersModal({
                         </span>
                       )}
                     </div>
-                    {m.email && (
-                      <div className="text-xs text-[var(--foreground-secondary)] truncate">
-                        {m.email}
-                      </div>
-                    )}
                   </div>
                 </div>
 

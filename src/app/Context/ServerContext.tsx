@@ -17,6 +17,7 @@ import {
   update,
   runTransaction,
   push,
+  serverTimestamp,
 } from "firebase/database";
 import { db } from "@/app/lib/firebase";
 import { useUser } from "./UserContext";
@@ -227,17 +228,21 @@ export function ServerProvider({ children }: { children: ReactNode }) {
       try {
         const serverId = crypto.randomUUID();
         const createdAt = Date.now();
-        // Zwei getrennte Aufrufe: die Owner-Selbstschreibrechte für
-        // serverMembers/{serverId}/{uid} prüfen servers/{serverId}.ownerUid
-        // — dieser Pfad darf deshalb nicht im selben Mehrfach-
-        // Schreibvorgang erst angelegt werden (Cross-Path-Problem).
-        await set(ref(db, `servers/${serverId}`), {
-          name: clean,
-          ...(description?.trim() ? { description: description.trim() } : {}),
-          ...(iconUrl ? { iconUrl } : {}),
-          ...(bannerUrl ? { bannerUrl } : {}),
-          ownerUid: user.id,
-          createdAt,
+        // Rate-Limit-Zeitstempel im selben Schreibvorgang wie der Server: die
+        // Regel verlangt genau diesen Begleitwert (=== now), sonst ließe sich
+        // das Limit durch einfaches Weglassen umgehen. Die Owner-Mitgliedschaft
+        // folgt in einem zweiten Aufruf, weil deren Regel servers/{id}.ownerUid
+        // im Zustand VOR dem Schreibvorgang (root) prüft.
+        await update(ref(db), {
+          [`servers/${serverId}`]: {
+            name: clean,
+            ...(description?.trim() ? { description: description.trim() } : {}),
+            ...(iconUrl ? { iconUrl } : {}),
+            ...(bannerUrl ? { bannerUrl } : {}),
+            ownerUid: user.id,
+            createdAt,
+          },
+          [`rateLimits/${user.id}/createServer`]: serverTimestamp(),
         });
         await update(ref(db), {
           [`serverMembers/${serverId}/${user.id}`]: {
@@ -246,11 +251,6 @@ export function ServerProvider({ children }: { children: ReactNode }) {
           },
           [`userServers/${user.id}/${serverId}`]: true,
         });
-        // Rate-Limit-Zeitstempel erst NACH der eigentlichen Aktion und in
-        // einem eigenen Aufruf setzen — die servers/{id}-Regel liest diesen
-        // Pfad, ein gleichzeitiges Schreiben im selben Mehrfach-
-        // Schreibvorgang wäre wieder das Cross-Path-Problem.
-        update(ref(db), { [`rateLimits/${user.id}/createServer`]: createdAt }).catch(() => {});
         setActiveServerId(serverId);
         return serverId;
       } catch (e) {
@@ -282,8 +282,10 @@ export function ServerProvider({ children }: { children: ReactNode }) {
         ...(opts?.maxUses ? { maxUses: opts.maxUses } : {}),
       };
       try {
-        await set(ref(db, `serverInvites/${code}`), invite);
-        update(ref(db), { [`rateLimits/${user.id}/createInvite`]: Date.now() }).catch(() => {});
+        await update(ref(db), {
+          [`serverInvites/${code}`]: invite,
+          [`rateLimits/${user.id}/createInvite`]: serverTimestamp(),
+        });
         return code;
       } catch (e) {
         console.error("[ServerContext] createInvite fehlgeschlagen:", e);
@@ -345,6 +347,7 @@ export function ServerProvider({ children }: { children: ReactNode }) {
             viaInviteCode: cleanCode,
           },
           [`userServers/${uid}/${invite.serverId}`]: true,
+          [`rateLimits/${uid}/joinServer`]: serverTimestamp(),
         });
         // Der eigentliche Beitritt ist an dieser Stelle bereits
         // abgeschlossen — Erfolg unabhängig vom Nutzungszähler zeigen, statt
@@ -358,7 +361,6 @@ export function ServerProvider({ children }: { children: ReactNode }) {
           ref(db, `serverInvites/${cleanCode}/useCount`),
           (current) => (current || 0) + 1
         ).catch(() => {});
-        update(ref(db), { [`rateLimits/${uid}/joinServer`]: Date.now() }).catch(() => {});
         return true;
       } catch (e) {
         console.error("[ServerContext] joinServerByInviteCode fehlgeschlagen:", e);

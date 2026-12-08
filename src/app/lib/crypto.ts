@@ -281,7 +281,11 @@ export type KeyBackup = {
   createdAt: number;
 };
 
-const BACKUP_PBKDF2_ITERATIONS = 250_000;
+// OWASP-Empfehlung für PBKDF2-HMAC-SHA256. Ältere Backups tragen ihre
+// eigene Iterationszahl (backup.iterations) und bleiben damit lesbar; beim
+// nächsten Login mit Passwort schreibt ensureIdentityAndAutoBackup() das
+// Backup ohnehin neu — dann mit diesem Wert.
+const BACKUP_PBKDF2_ITERATIONS = 600_000;
 
 async function deriveBackupKey(
   passphrase: string,

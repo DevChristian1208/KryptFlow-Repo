@@ -67,7 +67,7 @@ export default function Register() {
       // bereits ab (leitet zu /SelectAvatar weiter).
       const usernameRef = ref(db, `usernames/${cleanUsername}`);
       const result = await runTransaction(usernameRef, (current) =>
-        current === null ? { uid: cred.user.uid, email } : undefined
+        current === null ? { uid: cred.user.uid } : undefined
       );
       if (!result.committed) {
         showToast(

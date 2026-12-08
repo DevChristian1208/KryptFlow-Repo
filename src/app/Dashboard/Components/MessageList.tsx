@@ -935,9 +935,15 @@ export default function MessageList({
     );
   }
 
+  // Gelöschte Nachrichten nur als Platzhalter zeigen, wenn noch ein Thread
+  // daran hängt (wie bei Slack) — sonst bleibt nur Rauschen im Verlauf.
+  const visibleMessages = messages.filter(
+    (m) => !m.deleted || (threadCountByMessage[m.id] ?? 0) > 0
+  );
+
   return (
     <div className="flex flex-col gap-3">
-      {messages.map((m) => {
+      {visibleMessages.map((m) => {
         const mine = isOwn(m, me?.id, me?.email);
 
         return (

@@ -3,9 +3,30 @@ import { headers } from "next/headers";
 import "./globals.css";
 import Providers from "./providers";
 
+const description = "Slack-ähnlicher Chat mit Channels und Direktnachrichten";
+
 export const metadata: Metadata = {
+  // Absolute URLs für og:image & Co.: Vercel setzt die Produktions-Domain
+  // beim Build, lokal genügt localhost.
+  metadataBase: new URL(
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000"
+  ),
   title: "Cryptflow",
-  description: "Slack-ähnlicher Chat mit Channels und Direktnachrichten",
+  description,
+  openGraph: {
+    title: "Cryptflow",
+    description,
+    siteName: "Cryptflow",
+    locale: "de_DE",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cryptflow",
+    description,
+  },
 };
 
 export default async function RootLayout({

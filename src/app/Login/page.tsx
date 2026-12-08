@@ -24,7 +24,6 @@ import { Eye, EyeOff, Mail, Lock } from "lucide-react";
 
 type RawUser = {
   newname?: string;
-  newemail?: string;
   avatar?: string;
   authUid?: string;
 };
@@ -67,25 +66,13 @@ export default function Login() {
 
   async function completeLogin(cred: UserCredential) {
     const uid = cred.user.uid;
-    const usersRef = ref(db, "newusers");
-    const byUid = query(usersRef, orderByChild("authUid"), equalTo(uid));
+    const byUid = query(ref(db, "newusers"), orderByChild("authUid"), equalTo(uid));
     const snapByUid = await get(byUid);
 
     let data: RawUser | null = null;
     if (snapByUid.exists()) {
       const obj = snapByUid.val() as Record<string, RawUser>;
       data = Object.values(obj)[0];
-    } else if (cred.user.email) {
-      const byEmail = query(
-        usersRef,
-        orderByChild("newemail"),
-        equalTo(cred.user.email),
-      );
-      const snapByEmail = await get(byEmail);
-      if (snapByEmail.exists()) {
-        const obj = snapByEmail.val() as Record<string, RawUser>;
-        data = Object.values(obj)[0];
-      }
     }
 
     const finalName =
@@ -93,7 +80,7 @@ export default function Login() {
       cred.user.displayName ||
       cred.user.email?.split("@")[0] ||
       "Nutzer";
-    const finalEmail = data?.newemail || cred.user.email || "";
+    const finalEmail = cred.user.email || "";
     const finalAvatar = data?.avatar || "/avatar1.png";
 
     setUser({
@@ -132,23 +119,10 @@ export default function Login() {
     setLoading(true);
 
     try {
-      let resolvedEmail = identifier.trim();
-      if (!resolvedEmail.includes("@")) {
-        const unameSnap = await get(
-          ref(db, `usernames/${resolvedEmail.toLowerCase()}`),
-        );
-        if (!unameSnap.exists()) {
-          showToast("Es gibt kein Konto mit diesem Benutzernamen.", "error");
-          setLoading(false);
-          return;
-        }
-        resolvedEmail = (unameSnap.val() as { email?: string }).email || "";
-        if (!resolvedEmail) {
-          showToast("Anmeldung fehlgeschlagen.", "error");
-          setLoading(false);
-          return;
-        }
-      }
+      // Bewusst nur noch Anmeldung per E-Mail: die frühere Auflösung
+      // Benutzername → E-Mail musste vor dem Login (also ohne Anmeldung)
+      // lesbar sein und machte damit jede E-Mail-Adresse öffentlich.
+      const resolvedEmail = identifier.trim();
 
       // WICHTIG: muss VOR signInWithEmailAndPassword gesetzt werden, nicht
       // danach — Firebase löst onAuthStateChanged (in UserContext.tsx) aus,
@@ -302,8 +276,7 @@ export default function Login() {
                 Anmeldung
               </h1>
               <p className="text-center text-[var(--foreground-secondary)] text-sm">
-                Melde dich mit deiner E-Mail-Adresse oder deinem Benutzernamen
-                an.
+                Melde dich mit deiner E-Mail-Adresse an.
               </p>
 
               <form className="space-y-4" onSubmit={handleLogin}>
@@ -313,12 +286,12 @@ export default function Login() {
                     className="text-[var(--foreground-secondary)]"
                   />
                   <input
-                    type="text"
+                    type="email"
                     required
-                    placeholder="E-Mail oder Benutzername"
+                    placeholder="E-Mail-Adresse"
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
-                    autoComplete="username"
+                    autoComplete="email"
                   />
                 </div>
 

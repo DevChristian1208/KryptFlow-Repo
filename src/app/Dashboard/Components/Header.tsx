@@ -144,7 +144,7 @@ export default function Header({
               onClick={handleLogout}
               className="text-lg font-medium text-left text-[var(--foreground)] hover:opacity-80 cursor-pointer"
             >
-              Log out
+              Abmelden
             </button>
           </div>
         )}

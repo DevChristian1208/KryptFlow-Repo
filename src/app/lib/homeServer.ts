@@ -1,4 +1,4 @@
-import { ref, get, set, update, push } from "firebase/database";
+import { ref, get, set, update, push, serverTimestamp } from "firebase/database";
 import { db } from "@/app/lib/firebase";
 
 export const HOME_SERVER_ID = "home";
@@ -46,7 +46,6 @@ export async function ensureHomeServerBootstrapped(
       name: ch.name,
       description: ch.description,
       createdAt,
-      createdByEmail: email,
       public: true,
       serverId: HOME_SERVER_ID,
       restricted: false,
@@ -69,6 +68,7 @@ export async function joinHomeServerIfNeeded(uid: string): Promise<void> {
     await update(ref(db), {
       [`serverMembers/${HOME_SERVER_ID}/${uid}`]: { role: "member", joinedAt: Date.now() },
       [`userServers/${uid}/${HOME_SERVER_ID}`]: true,
+      [`rateLimits/${uid}/joinServer`]: serverTimestamp(),
     });
   } catch (e) {
     console.error("[homeServer] Automatischer Beitritt fehlgeschlagen:", e);

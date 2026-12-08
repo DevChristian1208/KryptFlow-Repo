@@ -20,6 +20,7 @@ import {
   update,
   runTransaction,
   onDisconnect,
+  serverTimestamp,
 } from "firebase/database";
 import { onAuthStateChanged } from "firebase/auth";
 import { db, auth } from "@/app/lib/firebase";
@@ -254,7 +255,7 @@ async function decodeMessage(
   if (!channelKey) {
     return {
       id,
-      text: "🔒 Warte auf Verschlüsselungs-Schlüssel …",
+      text: "🔒 Verschlüsselt – wird lesbar, sobald ein Mitglied mit Schlüssel online ist.",
       createdAt: m.createdAt || 0,
       user: profile,
     };
@@ -1002,7 +1003,6 @@ export function ChannelProvider({ children }: { children: ReactNode }) {
             name: clean,
             description: (description || "").trim(),
             createdAt,
-            createdByEmail: user.email || "",
             public: true,
             serverId: targetServerId,
             restricted: !!restricted,
@@ -1011,7 +1011,7 @@ export function ChannelProvider({ children }: { children: ReactNode }) {
           },
           ...(opts?.skipRateLimit
             ? {}
-            : { [`rateLimits/${user.id}/lastChannelCreateAt`]: createdAt }),
+            : { [`rateLimits/${user.id}/lastChannelCreateAt`]: serverTimestamp() }),
         });
       } catch (e) {
         console.error("[ChannelContext] createChannel fehlgeschlagen:", e);
@@ -1083,7 +1083,7 @@ export function ChannelProvider({ children }: { children: ReactNode }) {
         senderUid: user.id,
         signature,
         createdAt,
-        user: { name: user.name, email: user.email, avatar: user.avatar },
+        user: { name: user.name, avatar: user.avatar },
       };
     } else {
       const epoch = await getCurrentChannelEpochKey(activeChannelId);
@@ -1114,7 +1114,7 @@ export function ChannelProvider({ children }: { children: ReactNode }) {
     try {
       await update(ref(db), {
         [`channelMessages/${activeChannelId}/${msgRef.key}`]: payload,
-        [`rateLimits/${user.id}/lastMessageAt`]: createdAt,
+        [`rateLimits/${user.id}/lastMessageAt`]: serverTimestamp(),
       });
     } catch (e) {
       console.error("[ChannelContext] sendMessage fehlgeschlagen:", e);
@@ -1409,7 +1409,7 @@ export function ChannelProvider({ children }: { children: ReactNode }) {
         senderUid: user.id,
         signature,
         createdAt,
-        user: { name: user.name, email: user.email, avatar: user.avatar },
+        user: { name: user.name, avatar: user.avatar },
       };
     } else {
       const epoch = await getCurrentChannelEpochKey(activeChannelId);
@@ -1433,7 +1433,7 @@ export function ChannelProvider({ children }: { children: ReactNode }) {
     try {
       await update(ref(db), {
         [`channelThreadReplies/${activeChannelId}/${parentMessageId}/${rRef.key}`]: payload,
-        [`rateLimits/${user.id}/lastMessageAt`]: createdAt,
+        [`rateLimits/${user.id}/lastMessageAt`]: serverTimestamp(),
       });
     } catch (e) {
       console.error("[ChannelContext] sendThreadReply fehlgeschlagen:", e);

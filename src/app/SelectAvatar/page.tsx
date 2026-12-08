@@ -76,7 +76,6 @@ export default function SelectAvatar() {
       await set(ref(db, `newusers/${user.id}`), {
         authUid: user.id,
         newname: cleanName,
-        newemail: user.isGuest ? "" : user.email,
         avatar,
         isGuest: user.isGuest,
         ...(typeof window !== "undefined" && localStorage.getItem("username")

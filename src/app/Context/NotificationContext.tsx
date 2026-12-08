@@ -9,7 +9,7 @@ import {
   useCallback,
   ReactNode,
 } from "react";
-import { ref, onValue, update, get } from "firebase/database";
+import { ref, onValue, update, get, serverTimestamp } from "firebase/database";
 import { db } from "@/app/lib/firebase";
 import { useUser } from "./UserContext";
 
@@ -147,11 +147,9 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       if (!user?.id) return;
 
       // channels/.../members/{uid}s Regel verlangt (bei Selbst-Schreiben)
-      // eine noch bestehende channelInvites-Einladung — das darf also nicht
-      // im selben Mehrfach-Schreibvorgang gelöscht werden, in dem diese
-      // Regel ausgewertet wird (das Cross-Path-Problem, das sich in dieser
-      // Session schon mehrfach gezeigt hat). Erst beitreten, danach in
-      // einem zweiten Aufruf die Einladung aufräumen.
+      // eine bestehende channelInvites-Einladung. Erst beitreten, danach in
+      // einem zweiten Aufruf die Einladung aufräumen — so scheitert ein
+      // Fehler beim Aufräumen nicht den bereits erfolgten Beitritt.
       const joinUpdates: Record<string, unknown> = {
         [`channels/${invite.channelId}/members/${user.id}`]: true,
       };
@@ -174,6 +172,7 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
             viaChannelInvite: invite.channelId,
           };
           joinUpdates[`userServers/${user.id}/${serverId}`] = true;
+          joinUpdates[`rateLimits/${user.id}/joinServer`] = serverTimestamp();
         }
       }
 
@@ -235,6 +234,7 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
         },
         [`userServers/${user.id}/${invite.serverId}`]: true,
         [`serverDirectInvites/${user.id}/${invite.serverId}`]: null,
+        [`rateLimits/${user.id}/joinServer`]: serverTimestamp(),
       });
     },
     [user?.id]

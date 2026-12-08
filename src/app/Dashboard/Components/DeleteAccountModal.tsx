@@ -91,10 +91,11 @@ export default function DeleteAccountModal({
         return;
       }
 
-      const [chansSnap, newuserSnap, dmThreadsSnap] = await Promise.all([
+      const [chansSnap, newuserSnap, dmThreadsSnap, friendsSnap] = await Promise.all([
         get(ref(db, "channels")),
         get(ref(db, `newusers/${uid}`)),
         get(ref(db, `dmThreads/${uid}`)),
+        get(ref(db, `friends/${uid}`)),
       ]);
       const allChans =
         (chansSnap.val() as Record<string, { serverId?: string }> | null) || {};
@@ -105,11 +106,13 @@ export default function DeleteAccountModal({
       const dmOtherUids = Object.keys(
         (dmThreadsSnap.val() as Record<string, unknown> | null) || {}
       );
+      const friendUids = Object.keys(
+        (friendsSnap.val() as Record<string, unknown> | null) || {}
+      );
 
-      // Erst die Blätter (Channel-Mitgliedschaft/-Schlüssel), die noch eine
-      // bestehende serverMembers-Zugehörigkeit voraussetzen, dann erst
-      // serverMembers selbst entfernen (Cross-Path-Problem, wie an anderer
-      // Stelle in dieser App bereits mehrfach aufgetreten).
+      // Erst die Blätter (Channel-Mitgliedschaft/-Schlüssel), deren Regeln
+      // eine bestehende serverMembers-Zugehörigkeit voraussetzen, dann erst
+      // serverMembers selbst entfernen.
       const leafUpdates: Record<string, null> = {};
       for (const cid of myChannelIds) {
         leafUpdates[`channelKeys/${cid}/${uid}`] = null;
@@ -125,6 +128,7 @@ export default function DeleteAccountModal({
       const updates: Record<string, null> = {
         [`newusers/${uid}`]: null,
         [`publicKeys/${uid}`]: null,
+        [`encryptedKeyBackup/${uid}`]: null,
         [`presence/${uid}`]: null,
       };
       for (const otherUid of dmOtherUids) {
@@ -145,6 +149,27 @@ export default function DeleteAccountModal({
       if (Object.keys(serverMemberUpdates).length > 0) {
         await update(ref(db), serverMemberUpdates);
       }
+
+      // Restliche personenbezogene Nebendaten. Eigener Aufruf: ein Fehler
+      // hier soll die eigentliche Löschung nicht mehr verhindern — Profil,
+      // Schlüssel und Mitgliedschaften sind zu diesem Zeitpunkt schon weg.
+      const sideUpdates: Record<string, null> = {
+        [`savedMessages/${uid}`]: null,
+        [`securityLog/${uid}`]: null,
+        [`sessions/${uid}`]: null,
+        [`blocked/${uid}`]: null,
+        [`friendRequests/${uid}`]: null,
+        [`channelInvites/${uid}`]: null,
+        [`serverDirectInvites/${uid}`]: null,
+        [`channelMentions/${uid}`]: null,
+        [`friends/${uid}`]: null,
+      };
+      for (const friendUid of friendUids) {
+        sideUpdates[`friends/${friendUid}/${uid}`] = null;
+      }
+      await update(ref(db), sideUpdates).catch((e) =>
+        console.error("[DeleteAccountModal] Nebendaten konnten nicht vollständig gelöscht werden:", e)
+      );
 
       if (current) await deleteUser(current);
 

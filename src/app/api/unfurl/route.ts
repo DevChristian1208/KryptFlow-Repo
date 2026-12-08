@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import dns from "node:dns/promises";
 import net from "node:net";
+import { verifyFirebaseIdToken } from "@/app/lib/verifyIdToken";
 
 // Läuft bewusst NICHT über die Nachrichteninhalte selbst (auch wenn dank der
 // Gäste-Channel-Umstellung nicht mehr ausnahmslos Ende-zu-Ende-verschlüsselt)
@@ -127,6 +128,14 @@ function decodeEntities(s?: string): string | undefined {
 }
 
 export async function GET(req: NextRequest) {
+  // Nur für angemeldete Cryptflow-Nutzer — sonst wäre der Endpunkt ein
+  // offener Abruf-Proxy für beliebige Dritte im Internet.
+  const token = req.headers.get("authorization")?.replace(/^Bearer\s+/i, "") || "";
+  const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "";
+  if (!token || !projectId || !(await verifyFirebaseIdToken(token, projectId))) {
+    return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  }
+
   const urlParam = req.nextUrl.searchParams.get("url");
   if (!urlParam) {
     return NextResponse.json({ error: "missing url" }, { status: 400 });

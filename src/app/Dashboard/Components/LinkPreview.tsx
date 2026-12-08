@@ -2,19 +2,24 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { auth } from "@/app/lib/firebase";
 
 type Meta = { title?: string; description?: string; image?: string; siteName?: string };
 
 const cache = new Map<string, Promise<Meta | null>>();
 
+async function requestMeta(url: string): Promise<Meta | null> {
+  const token = await auth.currentUser?.getIdToken();
+  if (!token) return null;
+  const r = await fetch(`/api/unfurl?url=${encodeURIComponent(url)}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  return r.ok ? r.json() : null;
+}
+
 function fetchMeta(url: string): Promise<Meta | null> {
   if (!cache.has(url)) {
-    cache.set(
-      url,
-      fetch(`/api/unfurl?url=${encodeURIComponent(url)}`)
-        .then((r) => (r.ok ? r.json() : null))
-        .catch(() => null)
-    );
+    cache.set(url, requestMeta(url).catch(() => null));
   }
   return cache.get(url)!;
 }

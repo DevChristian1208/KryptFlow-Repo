@@ -32,7 +32,6 @@ const REPORT_REASONS = [
 
 type NewUserDb = {
   newname?: string;
-  newemail?: string;
   avatar?: string;
   status?: string;
   socialLinks?: Record<string, { platform?: string; label: string; url: string }>;
@@ -115,9 +114,8 @@ export default function UserProfileDialog({
         setStatusDraft(p?.status || "");
 
         if (!isSelf && me?.id) {
-          const [mySnap, theirSnap, pendingSnap, myReportsSnap] = await Promise.all([
+          const [mySnap, pendingSnap, myReportsSnap] = await Promise.all([
             get(ref(db, `friends/${me.id}`)),
-            get(ref(db, `friends/${userId}`)),
             get(ref(db, `friendRequests/${userId}/${me.id}`)),
             // Eigener, isolierter Fehlerfang: das "Melden"-Feature ist rein
             // optional (Grund: neue Rule evtl. noch nicht importiert) — ein
@@ -129,8 +127,6 @@ export default function UserProfileDialog({
           ]);
           if (cancelled) return;
           const myFriends = (mySnap.val() as Record<string, FriendEntry> | null) || {};
-          const theirFriends =
-            (theirSnap.val() as Record<string, FriendEntry> | null) || {};
 
           setFriendSince(myFriends[userId]?.since ?? null);
           setPendingRequest(pendingSnap.exists());
@@ -141,8 +137,22 @@ export default function UserProfileDialog({
             Object.values(myReports).some((r) => r.reportedUid === userId)
           );
 
-          const mutual = Object.keys(myFriends)
-            .filter((uid) => uid !== userId && uid !== me.id && theirFriends[uid])
+          // Fremde Freundeslisten sind nicht als Ganzes lesbar — die Regel
+          // erlaubt nur die Einzelabfrage friends/{userId}/{x} für eigene
+          // Freunde x. Genau das ist die Frage "gemeinsamer Freund?".
+          const candidates = Object.keys(myFriends).filter(
+            (uid) => uid !== userId && uid !== me.id
+          );
+          const sharedFlags = await Promise.all(
+            candidates.map((uid) =>
+              get(ref(db, `friends/${userId}/${uid}`))
+                .then((snap) => snap.exists())
+                .catch(() => false)
+            )
+          );
+          if (cancelled) return;
+          const mutual = candidates
+            .filter((_, i) => sharedFlags[i])
             .map((uid) => ({
               id: uid,
               name: myFriends[uid]?.name || "Unbekannt",
@@ -344,11 +354,6 @@ export default function UserProfileDialog({
               <h2 className="text-xl font-semibold text-[var(--foreground)]">
                 {profile?.newname || "Unbekannt"}
               </h2>
-              {profile?.newemail && (
-                <p className="text-xs text-[var(--foreground-secondary)]">
-                  {profile.newemail}
-                </p>
-              )}
               {friendSince && (
                 <p className="text-xs text-[var(--foreground-secondary)] mt-1">
                   Befreundet seit {formatDate(friendSince)}

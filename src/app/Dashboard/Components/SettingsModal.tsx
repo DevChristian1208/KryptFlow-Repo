@@ -1048,7 +1048,7 @@ function UsernameSection() {
       }
 
       const updates: Record<string, unknown> = {
-        [`usernames/${clean}`]: { uid: user.id, email: user.email || "" },
+        [`usernames/${clean}`]: { uid: user.id },
         [`newusers/${user.id}/username`]: clean,
       };
       if (currentUsername && currentUsername !== clean) {

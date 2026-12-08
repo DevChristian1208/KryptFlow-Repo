@@ -13,7 +13,37 @@ import { useProfileDialog } from "@/app/Context/ProfileDialogContext";
 import MembersModal from "./MembersModal";
 import MessageList from "./MessageList";
 import MessageComposer from "./MessageComposer";
+import { HOME_SERVER_ID } from "@/app/lib/homeServer";
 import { Lock, LockOpen, Hash, Users, Search, X } from "lucide-react";
+
+// Fester, schlüsselunabhängiger Einstieg für neue Mitglieder: ältere
+// Nachrichten im HomeServer werden erst lesbar, wenn ein Mitglied mit
+// Channel-Schlüssel online ist — ohne diese Karte sähe #willkommen für
+// Neuankömmlinge zunächst leer aus.
+function HomeWelcomeCard({ isGuest }: { isGuest: boolean }) {
+  return (
+    <div className="mb-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4 sm:p-5">
+      <h3 className="text-base sm:text-lg font-semibold text-[var(--foreground)]">
+        👋 Willkommen bei Cryptflow
+      </h3>
+      <p className="text-sm text-[var(--foreground-secondary)] mt-1">
+        Ende-zu-Ende-verschlüsselter Team-Chat mit Servern, Channels und
+        Direktnachrichten.
+      </p>
+      <ul className="mt-3 space-y-2 text-sm text-[var(--foreground)]">
+        <li>
+          🔒 Nachrichten &amp; Dateien werden im Browser mit AES-256-GCM
+          verschlüsselt – der Server sieht nur Ciphertext.
+        </li>
+        <li>
+          {isGuest
+            ? "💬 Mit einem kostenlosen Konto kannst du eigene Server erstellen und Direktnachrichten schreiben."
+            : "💬 Probier's aus: Eigenen Server über „+“ erstellen oder jemandem eine DM schreiben."}
+        </li>
+      </ul>
+    </div>
+  );
+}
 
 function EncryptionBadge({
   detail,
@@ -170,11 +200,6 @@ export default function ChatWindow() {
               <div className="text-base sm:text-lg md:text-xl font-bold leading-tight text-[var(--foreground)] truncate">
                 {activeDMUser.name}
               </div>
-              {activeDMUser.email && (
-                <div className="text-[11px] sm:text-xs text-[var(--foreground-secondary)] truncate">
-                  {activeDMUser.email}
-                </div>
-              )}
             </div>
           </button>
           <button
@@ -399,6 +424,10 @@ export default function ChatWindow() {
                   <EncryptionBadge detail="Ende-zu-Ende-verschlüsselt · AES-256-GCM" />
                 )}
               </div>
+
+              {activeServer?.id === HOME_SERVER_ID && activeChannel.name === "willkommen" && (
+                <HomeWelcomeCard isGuest={!!me?.isGuest} />
+              )}
 
               <MessageList
                 key={`channel-${activeChannel.id}`}

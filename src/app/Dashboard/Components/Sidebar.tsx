@@ -97,6 +97,8 @@ export default function Sidebar({
   const { showToast } = useToast();
   const { channels, activeChannelId, setActiveChannelId } = useChannel();
   const { activeServer } = useServer();
+  const canManageChannels =
+    !user?.isGuest && (activeServer?.myRole === "owner" || activeServer?.myRole === "admin");
   const {
     dmThreads = [],
     startDMWith,
@@ -228,10 +230,16 @@ export default function Sidebar({
                   <span className="font-bold text-[16px]">Channels</span>
                 </div>
 
-                {!user?.isGuest && (
+                {canManageChannels && (
                   <button
                     type="button"
-                    onClick={() => setShowModal(true)}
+                    // Sitzt im klickbaren Channels-Kopf — ohne stopPropagation
+                    // klappt derselbe Klick zusätzlich die Channel-Liste zu.
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setShowModal(true);
+                    }}
+                    onKeyDown={(e) => e.stopPropagation()}
                     className="btn-icon w-7 h-7"
                     aria-label="Channel hinzufügen"
                   >
@@ -274,7 +282,7 @@ export default function Sidebar({
                   );
                 })}
 
-                {!user?.isGuest && (
+                {canManageChannels && (
                   <li>
                     <button
                       type="button"
