@@ -87,6 +87,12 @@ export function UserProvider({ children }: { children: ReactNode }) {
           return;
         }
 
+        // Bis Identität und Profil geladen sind, ist user noch null — ohne
+        // diesen Ladezustand würden geschützte Seiten (z. B. /SelectAvatar
+        // direkt nach der Registrierung) das als "nicht angemeldet" deuten
+        // und zu /Login umleiten. Nur beim ersten Einrichten dieser uid, damit
+        // wiederholte Auslösungen das Dashboard nicht kurz ausblenden.
+        if (!identitySetupRef.current.has(authUser.uid)) setLoading(true);
         try {
           let setupPromise = identitySetupRef.current.get(authUser.uid);
           if (!setupPromise) {

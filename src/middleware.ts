@@ -34,7 +34,7 @@ export function middleware(request: NextRequest) {
     // — die stammen von beliebigen Websites, die man in Nachrichten verlinkt.
     "img-src 'self' data: blob: https:",
     "font-src 'self'",
-    "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://content-firebaseappcheck.googleapis.com https://www.google-analytics.com https://region1.google-analytics.com",
+    "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://content-firebaseappcheck.googleapis.com",
     `frame-src https://www.google.com/recaptcha/${authFrameSrc}`,
     "object-src 'none'",
     "base-uri 'self'",

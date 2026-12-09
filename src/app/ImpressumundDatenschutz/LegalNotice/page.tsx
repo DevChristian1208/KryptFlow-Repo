@@ -32,7 +32,7 @@ export default function LegalNotice() {
               Impressum
             </h1>
             <p className="mt-1 text-sm text-[var(--foreground-secondary)]">
-              Stand: August 2026
+              Stand: Dezember 2026
             </p>
           </header>
 
@@ -68,10 +68,16 @@ export default function LegalNotice() {
 
             <h2>Projektinformationen</h2>
             <p>
-              <strong>Cryptflow</strong> ist ein Projekt mit Login-Funktion und
-              Datenspeicherung über Firebase (Google). Es dient überwiegend
-              Lern- und Demozwecken. Eine durchgehende Verfügbarkeit, technische
-              Fehlerfreiheit oder Eignung für geschäftliche Zwecke wird nicht
+              <strong>
+                Cryptflow ist ein privates Lern- und Portfolio-Projekt und kein
+                kommerzielles Produkt.
+              </strong>{" "}
+              Es dient dem Lernen und der Demonstration von Webentwicklung und
+              Ende-zu-Ende-Verschlüsselung. Es werden keine Entgelte erhoben,
+              keine Werbung geschaltet und keine kommerziellen Zwecke verfolgt.
+              Login und Datenspeicherung laufen über Firebase (Google). Eine
+              durchgehende Verfügbarkeit, technische Fehlerfreiheit oder Eignung
+              für den produktiven oder geschäftlichen Einsatz wird nicht
               zugesichert.
             </p>
 

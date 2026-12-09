@@ -5,10 +5,9 @@ import {
   initializeAppCheck,
   ReCaptchaV3Provider,
 } from "firebase/app-check";
-import {
-  getAnalytics,
-  isSupported as analyticsIsSupported,
-} from "firebase/analytics";
+
+// Bewusst KEIN Firebase Analytics: es setzt Cookies (_ga), die nach § 25
+// TDDDG eine Einwilligung erfordern würden, und wurde nirgends ausgewertet.
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY!,
@@ -18,7 +17,6 @@ const firebaseConfig = {
   storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET!,
   messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID!,
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID!,
-  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
 };
 
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
@@ -44,16 +42,4 @@ if (typeof window !== "undefined" && appCheckSiteKey) {
   } catch (e) {
     console.error("[firebase] App Check konnte nicht initialisiert werden:", e);
   }
-}
-
-export let analytics: import("firebase/analytics").Analytics | null = null;
-if (typeof window !== "undefined") {
-  analyticsIsSupported().then((ok) => {
-    if (ok) {
-      try {
-        analytics = getAnalytics(app);
-      } catch {
-      }
-    }
-  });
 }

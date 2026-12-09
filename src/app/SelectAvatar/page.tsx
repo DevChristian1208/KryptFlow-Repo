@@ -20,18 +20,19 @@ export default function SelectAvatar() {
   const [saving, setSaving] = useState(false);
   const isFormComplete = avatarUrl !== null && name.trim() !== "";
 
-  const { user, setUser } = useUser();
+  const { user, setUser, loading } = useUser();
   const { showToast } = useToast();
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
+    if (loading) return;
     if (!user) {
       router.replace("/Login");
       return;
     }
     setEmail(user.isGuest ? "" : user.email || "");
-  }, [user, router]);
+  }, [user, loading, router]);
 
   const avatars = [
     "/avatar1.png",
@@ -206,7 +207,7 @@ export default function SelectAvatar() {
 
           <button
             onClick={saveAndGo}
-            disabled={!isFormComplete || saving}
+            disabled={!isFormComplete || saving || !user}
             className="btn-primary w-full mt-2"
           >
             {saving ? "Speichern..." : "Weiter"}

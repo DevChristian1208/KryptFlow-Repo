@@ -134,8 +134,11 @@ export default function MembersModal({
       role="dialog"
       aria-label="Mitgliederliste"
     >
-      <div className="modal-card w-full max-w-md sm:max-w-lg overflow-hidden">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border-subtle)]">
+      {/* Kopf, Suche, Einladen und Fußzeile bleiben fest, nur die Liste
+          scrollt; passt die Höhe trotzdem nicht (z. B. Smartphone quer),
+          scrollt als Rückfallebene das ganze Fenster. */}
+      <div className="modal-card w-full max-w-md sm:max-w-lg max-h-[85vh] flex flex-col overflow-y-auto">
+        <div className="shrink-0 flex items-center justify-between px-5 py-4 border-b border-[var(--border-subtle)]">
           <div className="min-w-0">
             <h3 className="text-lg sm:text-xl font-semibold truncate text-[var(--foreground)]">
               Mitglieder
@@ -154,7 +157,7 @@ export default function MembersModal({
           </button>
         </div>
 
-        <div className="px-5 pt-3 pb-2">
+        <div className="shrink-0 px-5 pt-3 pb-2">
           <div className="input-pill">
             <Search size={18} className="text-[var(--foreground-secondary)]" />
             <input
@@ -169,7 +172,7 @@ export default function MembersModal({
           </div>
         </div>
 
-        <div className="max-h-[60vh] sm:max-h-[65vh] overflow-y-auto px-3 sm:px-5 py-3 space-y-2">
+        <div className="flex-1 min-h-[6rem] overflow-y-auto px-3 sm:px-5 py-3 space-y-2">
           {filtered.map((m) => {
             const isSelf = !!user?.id && m.id === user.id;
 
@@ -224,7 +227,7 @@ export default function MembersModal({
           )}
         </div>
 
-        <div className="px-5 py-4 border-t border-[var(--border-subtle)]">
+        <div className="shrink-0 px-5 py-4 border-t border-[var(--border-subtle)]">
           <h4 className="text-sm font-semibold text-[var(--foreground)] mb-2">
             Person einladen
           </h4>
@@ -276,7 +279,7 @@ export default function MembersModal({
           </div>
         </div>
 
-        <div className="px-5 py-4 border-t border-[var(--border-subtle)] flex justify-end">
+        <div className="shrink-0 px-5 py-4 border-t border-[var(--border-subtle)] flex justify-end">
           <button type="button" onClick={onClose} className="btn-secondary">
             Schließen
           </button>

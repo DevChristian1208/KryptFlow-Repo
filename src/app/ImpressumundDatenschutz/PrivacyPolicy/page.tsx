@@ -32,7 +32,15 @@ export default function PrivacyPolicy() {
               Datenschutzerklärung
             </h1>
             <p className="mt-1 text-sm text-[var(--foreground-secondary)]">
-              Stand: November 2026
+              Stand: Dezember 2026
+            </p>
+            <p className="mt-3 text-sm text-[var(--foreground)]">
+              <strong>
+                Cryptflow ist ein privates, nicht-kommerzielles Lern- und
+                Portfolio-Projekt.
+              </strong>{" "}
+              Es gibt keine Bezahlfunktionen, keine Werbung, kein Tracking und
+              keine Weitergabe von Daten zu Werbe- oder Analysezwecken.
             </p>
             <p className="mt-3 text-xs text-[var(--foreground-secondary)]">
               Hinweis: Diese Information dient der Transparenz nach Art. 12 ff.
@@ -69,8 +77,8 @@ export default function PrivacyPolicy() {
               </li>
               <li>
                 <a className="hover:underline" href="#firebase">
-                  6. Firebase (Authentication, Realtime Database, Storage,
-                  Analytics &amp; App Check)
+                  6. Firebase (Authentication, Realtime Database, Storage &amp;
+                  App Check)
                 </a>
               </li>
               <li>
@@ -139,7 +147,10 @@ export default function PrivacyPolicy() {
 
             <h2 id="arten">2. Kategorien personenbezogener Daten</h2>
             <ul>
-              <li>Stammdaten (z. B. Anzeigename, E-Mail-Adresse, Profilbild)</li>
+              <li>
+                Stammdaten (z. B. Anzeigename, Benutzername, E-Mail-Adresse,
+                Profilbild)
+              </li>
               <li>
                 Nutzungs-/Protokolldaten (z. B. Zeitpunkt der
                 Registrierung/Anmeldung, technische Log-Einträge,
@@ -203,10 +214,16 @@ export default function PrivacyPolicy() {
             <ul>
               <li>
                 Gespeichert werden deine E-Mail-Adresse (für Login und z. B.
-                Passwort-Reset), dein Anzeigename, optional ein
-                Benutzername sowie ein Profilbild. Dein Passwort wird
-                ausschließlich von Firebase Authentication verwaltet und liegt
-                uns zu keinem Zeitpunkt im Klartext vor.
+                Passwort-Reset), dein Anzeigename, dein Benutzername (darüber
+                finden dich andere in der Nutzersuche) sowie ein Profilbild.
+                Deine E-Mail-Adresse ist für andere Nutzer nicht sichtbar. Dein
+                Passwort wird ausschließlich von Firebase Authentication
+                verwaltet und liegt uns zu keinem Zeitpunkt im Klartext vor.
+              </li>
+              <li>
+                Für andere angemeldete Nutzer sichtbar sind dein Anzeigename,
+                Benutzername und Profilbild, freiwillige Profilangaben
+                (Status-Text, Social Links) sowie dein Online-Status.
               </li>
               <li>
                 Nachrichten in regulären Channels und Direktnachrichten sind
@@ -219,15 +236,20 @@ export default function PrivacyPolicy() {
                 Zusätzlich gespeichert werden: Informationen zu aktiven
                 Sitzungen/Geräten, sicherheitsrelevante Protokolleinträge (z.
                 B. Login, Passwortänderung, Aktivierung der
-                Zwei-Faktor-Authentifizierung), Freundeslisten und blockierte
-                Kontakte sowie von dir gespeicherte Nachrichten (für dich
-                erneut verschlüsselt).
+                Zwei-Faktor-Authentifizierung – jeweils mit Zeitpunkt und
+                Browser-Kennung), Freundeslisten und blockierte Kontakte, von
+                dir abgegebene Meldungen über andere Nutzer sowie von dir
+                gespeicherte Nachrichten (für dich erneut verschlüsselt).
               </li>
               <li>
-                Du kannst dein Konto jederzeit vollständig selbst löschen
-                (Einstellungen → Konto löschen); dabei werden Profil,
-                Verschlüsselungs-Schlüssel und Mitgliedschaften dauerhaft
-                entfernt.
+                Du kannst dein Konto jederzeit selbst löschen (Einstellungen →
+                Konto löschen). Dabei werden dein Profil, deine
+                Verschlüsselungs-Schlüssel samt Schlüssel-Sicherung, deine
+                Mitgliedschaften, Sitzungen, Sicherheitsprotokolle,
+                Freundschaften und gespeicherten Nachrichten dauerhaft
+                entfernt. Bereits gesendete Nachrichten bleiben für die anderen
+                Teilnehmer der jeweiligen Unterhaltung sichtbar; abgegebene
+                Meldungen bleiben zur Bearbeitung von Missbrauch erhalten.
               </li>
             </ul>
 
@@ -262,13 +284,13 @@ export default function PrivacyPolicy() {
               </li>
             </ul>
             <p>
-              <strong>Pflicht zur Bereitstellung:</strong> Die Angabe deiner
-              E-Mail-Adresse ist für die Registrierung eines vollständigen
-              Kontos erforderlich; ohne sie ist keine Registrierung möglich.
-              Alternativ kannst du Cryptflow vollständig ohne Angabe
-              personenbezogener Daten im eingeschränkten Gast-Modus nutzen
-              (siehe Abschnitt 3). Weitere Angaben wie Profilbild oder
-              Benutzername sind freiwillig.
+              <strong>Pflicht zur Bereitstellung:</strong> Für die Registrierung
+              eines vollständigen Kontos sind E-Mail-Adresse, Anzeigename und
+              Benutzername erforderlich; ohne sie ist keine Registrierung
+              möglich. Alternativ kannst du Cryptflow ohne Angabe von E-Mail
+              oder Klarnamen im eingeschränkten Gast-Modus nutzen (siehe
+              Abschnitt 3). Ein eigenes Profilbild (statt eines vorgegebenen
+              Avatars), Status-Text und Social Links sind freiwillig.
             </p>
             <p>
               <strong>Automatisierte Entscheidungsfindung:</strong> Es findet
@@ -301,8 +323,8 @@ export default function PrivacyPolicy() {
             </p>
 
             <h2 id="firebase">
-              6. Firebase (Authentication, Realtime Database, Storage,
-              Analytics &amp; App Check)
+              6. Firebase (Authentication, Realtime Database, Storage &amp; App
+              Check)
             </h2>
             <p>
               Wir nutzen <strong>Firebase</strong> Dienste der Google Ireland
@@ -313,7 +335,10 @@ export default function PrivacyPolicy() {
               <em>Firebase Realtime Database</em> zur Speicherung
               projektbezogener Daten (z. B. Profilname, Chat-Inhalte,
               Online-Status) sowie <em>Firebase Storage</em> zum Speichern von
-              hochgeladenen Datei-Anhängen und eigenen Profilbildern.
+              eigenen Profil- und Server-Bildern sowie von Datei-Anhängen.
+              Datei-Anhänge werden vor dem Hochladen in deinem Browser
+              verschlüsselt und liegen in Storage nur verschlüsselt unter einem
+              zufälligen Dateinamen.
             </p>
             <p>
               Dabei können personenbezogene Daten wie E-Mail-Adresse, technische
@@ -337,37 +362,24 @@ export default function PrivacyPolicy() {
               (Nutzung/Registrierung), sowie Art. 6 Abs. 1 lit. f
               DSGVO (Betrieb &amp; Sicherheit).
             </p>
-            <h3>Firebase Analytics</h3>
             <p>
-              Zusätzlich ist <em>Firebase Analytics</em> (ein auf Google
-              Analytics/GA4 basierender Reichweitenmessungsdienst derselben
-              Google-Gesellschaft) in der Anwendung konfiguriert. Dabei können
-              Nutzungsdaten (z. B. aufgerufene Ansichten, Gerätetyp,
-              grob-geografische Region, pseudonyme Client-Kennungen) erhoben
-              und an Google übertragen werden.
-              <br />
-              <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. a DSGVO
-              i. V. m. § 25 Abs. 1 TDDDG (Einwilligung) – <strong>diese
-              Einwilligung wird aktuell technisch noch nicht über ein
-              Cookie-/Consent-Banner eingeholt</strong>. Bis zur Umsetzung
-              eines solchen Banners darf Firebase Analytics in dieser Form
-              nicht aktiv genutzt werden; Details siehe Abschnitt &bdquo;Cookies
-              &amp; lokale Speicher&ldquo; und die Hinweise am Ende dieses
-              Dokuments.
+              Analyse- oder Reichweitendienste wie Firebase Analytics bzw.
+              Google Analytics werden <strong>nicht</strong> eingesetzt.
             </p>
             <h3>Firebase App Check</h3>
             <p>
-              Zum Schutz vor Missbrauch (z. B. automatisierte Zugriffe,
-              Bot-Angriffe) kann <em>Firebase App Check</em> mit dem Anbieter{" "}
-              <em>reCAPTCHA v3</em> der Google Ireland Limited eingesetzt
-              werden. Ist diese Funktion aktiv, lädt dein Browser ein Skript
-              von Google, das Signale zur Unterscheidung von Mensch und Bot
-              (z. B. Interaktionsverhalten, technische Gerätemerkmale)
-              verarbeitet; ob diese Funktion in der jeweils aufgerufenen
-              Umgebung aktiv ist, hängt von der Serverkonfiguration ab.
+              Die Anwendung ist technisch dafür vorbereitet, sich mit{" "}
+              <em>Firebase App Check</em> und dem Anbieter{" "}
+              <em>reCAPTCHA v3</em> der Google Ireland Limited vor Missbrauch
+              (z. B. automatisierten Zugriffen) zu schützen.{" "}
+              <strong>Derzeit ist App Check nicht aktiviert</strong>; es werden
+              keine reCAPTCHA-Skripte geladen. Wird es aktiviert, lädt dein
+              Browser ein Skript von Google, das Signale zur Unterscheidung von
+              Mensch und Bot (z. B. Interaktionsverhalten, technische
+              Gerätemerkmale) verarbeitet.
               <br />
-              <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO
-              (berechtigtes Interesse am Schutz vor Missbrauch).
+              <strong>Rechtsgrundlage (bei Aktivierung):</strong> Art. 6 Abs. 1
+              lit. f DSGVO (berechtigtes Interesse am Schutz vor Missbrauch).
             </p>
 
             <h2 id="linkvorschau">
@@ -380,7 +392,8 @@ export default function PrivacyPolicy() {
               Vorschaubild für die Linkvorschau abzurufen. Dabei wird nur die
               URL selbst übermittelt, nicht der übrige Nachrichteninhalt, und
               die anfragende IP-Adresse ist die unseres Servers, nicht deine
-              eigene. Je nach verlinkter Website können dabei dennoch
+              eigene. Die Funktion steht nur angemeldeten Nutzern zur
+              Verfügung. Je nach verlinkter Website können dabei dennoch
               serverseitige Zugriffsdaten (z. B. in deren Logdateien)
               entstehen, auf die wir keinen Einfluss haben.
               <br />
@@ -403,31 +416,27 @@ export default function PrivacyPolicy() {
                 Einladungslinks werden außerdem vorübergehend dein
                 eingegebener Anzeigename/E-Mail bzw. der Einladungscode lokal
                 zwischengespeichert, um den nächsten Schritt zu erleichtern.
-                Du kannst all dies im Browser jederzeit löschen.
+                Du kannst all dies im Browser jederzeit löschen. Cookies zu
+                Analyse- oder Werbezwecken werden nicht gesetzt.
                 <br />
                 <em>Rechtsgrundlage:</em> § 25 Abs. 2 Nr. 2 TDDDG
                 (Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz), Art. 6
                 Abs. 1 lit. f DSGVO.
               </li>
               <li>
-                <strong>Lokal gespeichertes Schlüsselmaterial (IndexedDB):</strong>{" "}
+                <strong>Schlüsselmaterial für die Verschlüsselung:</strong>{" "}
                 Für die Ende-zu-Ende-Verschlüsselung erzeugt dein Browser ein
-                eigenes Schlüsselpaar, dessen privater Teil ausschließlich
-                lokal in der IndexedDB deines Geräts gespeichert wird und uns
-                als Betreiber nie unverschlüsselt vorliegt.
+                eigenes Schlüsselpaar und speichert den privaten Teil lokal in
+                der IndexedDB deines Geräts; dort werden auch bereits
+                entschlüsselte Direktnachrichten zwischengespeichert. Damit du
+                dich auf weiteren Geräten anmelden kannst, liegt zusätzlich eine
+                Sicherung deiner privaten Schlüssel in der Datenbank –
+                verschlüsselt mit einem aus deinem Passwort abgeleiteten
+                Schlüssel (PBKDF2, AES-256-GCM). Ohne dein Passwort ist diese
+                Sicherung für uns als Betreiber nicht entschlüsselbar.
                 <br />
                 <em>Rechtsgrundlage:</em> Art. 6 Abs. 1 lit. b DSGVO
                 (Bereitstellung der Chat-Funktion).
-              </li>
-              <li>
-                <strong>Statistik/Analyse (Firebase Analytics):</strong>{" "}
-                Firebase Analytics ist in der Anwendung konfiguriert (siehe
-                Abschnitt 6) und dafür nicht als technisch notwendig im Sinne
-                von § 25 Abs. 2 TDDDG einzuordnen. Eine Einwilligung hierfür
-                wird aktuell <strong>nicht</strong> über ein Cookie-/
-                Consent-Banner eingeholt. Dies ist ein offener Punkt, den wir
-                beheben, indem wir entweder vor Erhebung eine Einwilligung
-                einholen oder Firebase Analytics deaktivieren.
               </li>
             </ul>
 
@@ -436,8 +445,8 @@ export default function PrivacyPolicy() {
             </h2>
             <p>
               Empfänger deiner Daten sind – im Rahmen der Auftragsverarbeitung –
-              insbesondere die Google Ireland Limited (Firebase, inkl.
-              Analytics und App Check/reCAPTCHA) sowie Vercel Inc. bzw. deren
+              insbesondere die Google Ireland Limited (Firebase) sowie Vercel
+              Inc. bzw. deren
               Konzerngesellschaften (Hosting), jeweils ggf. zzgl. deren
               Unterauftragsverarbeiter. Eine Übermittlung in Drittländer (insb.
               USA) kann stattfinden. Dabei kommen geeignete Garantien (z. B.
@@ -470,9 +479,7 @@ export default function PrivacyPolicy() {
               Zur Ausübung deiner Rechte kannst du dich jederzeit an die oben
               genannte Kontaktadresse wenden. Dein Konto kannst du zudem
               direkt in der Anwendung selbst löschen (Einstellungen → Konto
-              löschen); dabei werden dein Profil, deine
-              Verschlüsselungs-Schlüssel und deine Channel-Mitgliedschaften
-              dauerhaft entfernt.
+              löschen); was dabei entfernt wird, steht in Abschnitt 3.
             </p>
 
             <h2 id="widerruf-widerspruch">12. Widerruf &amp; Widerspruch</h2>
